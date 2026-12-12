@@ -1,0 +1,34 @@
+# nichecker parallel chain
+# lazy-cseq with swarm chain (determine by the wrapper)
+# Partioning
+
+workarounds
+functiontracker
+preinstrumenter
+spinlock
+
+## Loop and control-flow transformation
+preinliner
+inliner
+slice
+switchtransformer
+dowhileconverter
+LoopAbstraction
+conditionextractor
+
+## Program flattening
+varnames
+unroller
+selfop
+constants
+
+## Sequentialization
+duplicator
+condwaitconverter
+insertLabel
+lazyseq_sub
+SequenceReduction
+@swarm
+@after lazyseq_sub
+@after instrumenter
+@after replacegoto

@@ -1,0 +1,355 @@
+CBMC version 5.4 64-bit x86_64 linux
+Parsing examples/_cs_lazy_unsafe.c
+<command-line>: warning: "__STDC_VERSION__" redefined
+<built-in>: note: this is the location of the previous definition
+Converting
+Type-checking _cs_lazy_unsafe
+file examples/_cs_lazy_unsafe.c line 108 function __cs_init_scalar: function `malloc' is not declared
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+<command-line>: warning: "__STDC_VERSION__" redefined
+<built-in>: note: this is the location of the previous definition
+warning: implicit function declaration "malloc"
+old definition in module _cs_lazy_unsafe file examples/_cs_lazy_unsafe.c line 108 function __cs_init_scalar
+void * (void)
+new definition in module <built-in-library> file <builtin-library-malloc> line 4
+void * (unsigned long int malloc_size)
+
+Function Pointer Removal
+Partial Inlining
+Generic Property Instrumentation
+Starting Bounded Model Checking
+size of program expression: 614 steps
+simple slicing removed 222 assignments
+Generated 1 VCC(s), 1 remaining after simplification
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+Post-processing
+Solving with MiniSAT 2.2.1 with simplifier
+1996 variables, 5065 clauses
+Converting 0 assumptions
+SAT checker: instance is SATISFIABLE
+Runtime decision procedure: 0.019s
+Building error trace
+
+Counterexample:
+
+State 35 file examples/_cs_lazy_unsafe.c line 547 function main thread 0
+----------------------------------------------------
+  __cs_thread_index=0 (000)
+
+State 36 file examples/_cs_lazy_unsafe.c line 549 function main thread 0
+----------------------------------------------------
+  __cs_tmp_t0_r0=3 (011)
+
+State 37 file examples/_cs_lazy_unsafe.c line 551 function main thread 0
+----------------------------------------------------
+  __cs_pc_cs[0]=3 (011)
+
+State 45 file examples/_cs_lazy_unsafe.c line 491 function main_thread thread 0
+----------------------------------------------------
+  __cs_m=&m (0000001000000000000000000000000000000000000000000000000000000000)
+
+State 46 file examples/_cs_lazy_unsafe.c line 491 function main_thread thread 0
+----------------------------------------------------
+  __cs_val=((int *)NULL) (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 47 file examples/_cs_lazy_unsafe.c line 183 function pthread_mutex_init thread 0
+----------------------------------------------------
+  m=-1 (11111111111111111111111111111111)
+
+State 52 file examples/_cs_lazy_unsafe.c line 494 function main_thread thread 0
+----------------------------------------------------
+  __cs_var=&__cs_local_main_t1 (0000001100000000000000000000000000000000000000000000000000000000)
+
+State 53 file examples/_cs_lazy_unsafe.c line 494 function main_thread thread 0
+----------------------------------------------------
+  __cs_size=4 (00000000000000000000000000000100)
+
+State 55 file examples/_cs_lazy_unsafe.c line 103 function __cs_init_scalar thread 0
+----------------------------------------------------
+  __cs_local_main_t1=0 (00000000000000000000000000000000)
+
+State 60 file examples/_cs_lazy_unsafe.c line 497 function main_thread thread 0
+----------------------------------------------------
+  __cs_var=&__cs_local_main_t2 (0000010000000000000000000000000000000000000000000000000000000000)
+
+State 61 file examples/_cs_lazy_unsafe.c line 497 function main_thread thread 0
+----------------------------------------------------
+  __cs_size=4 (00000000000000000000000000000100)
+
+State 63 file examples/_cs_lazy_unsafe.c line 103 function __cs_init_scalar thread 0
+----------------------------------------------------
+  __cs_local_main_t2=0 (00000000000000000000000000000000)
+
+State 68 file examples/_cs_lazy_unsafe.c line 500 function main_thread thread 0
+----------------------------------------------------
+  __cs_var=&__cs_local_main_t3 (0000010100000000000000000000000000000000000000000000000000000000)
+
+State 69 file examples/_cs_lazy_unsafe.c line 500 function main_thread thread 0
+----------------------------------------------------
+  __cs_size=4 (00000000000000000000000000000100)
+
+State 71 file examples/_cs_lazy_unsafe.c line 103 function __cs_init_scalar thread 0
+----------------------------------------------------
+  __cs_local_main_t3=0 (00000000000000000000000000000000)
+
+State 76 file examples/_cs_lazy_unsafe.c line 502 function main_thread thread 0
+----------------------------------------------------
+  __cs_new_thread_id=&__cs_local_main_t1 (0000001100000000000000000000000000000000000000000000000000000000)
+
+State 77 file examples/_cs_lazy_unsafe.c line 502 function main_thread thread 0
+----------------------------------------------------
+  __cs_attr=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 78 file examples/_cs_lazy_unsafe.c line 502 function main_thread thread 0
+----------------------------------------------------
+  __cs_func=thread1_0 (0000011000000000000000000000000000000000000000000000000000000000)
+
+State 79 file examples/_cs_lazy_unsafe.c line 502 function main_thread thread 0
+----------------------------------------------------
+  __cs_arg=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 80 file examples/_cs_lazy_unsafe.c line 502 function main_thread thread 0
+----------------------------------------------------
+  __cs_threadID=1 (00000000000000000000000000000001)
+
+State 82 file examples/_cs_lazy_unsafe.c line 137 function pthread_create_2 thread 0
+----------------------------------------------------
+  __cs_local_main_t1=1 (00000000000000000000000000000001)
+
+State 83 file examples/_cs_lazy_unsafe.c line 139 function pthread_create_2 thread 0
+----------------------------------------------------
+  __cs_active_thread[1]=1 (1)
+
+State 84 file examples/_cs_lazy_unsafe.c line 141 function pthread_create_2 thread 0
+----------------------------------------------------
+  __cs_threadargs[1]=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 87 file examples/_cs_lazy_unsafe.c line 143 function pthread_create_2 thread 0
+----------------------------------------------------
+  __cs_message="thread spawned" (0000011100000000000000000000000000000000000000000000000000000000)
+
+State 94 file examples/_cs_lazy_unsafe.c line 506 function main_thread thread 0
+----------------------------------------------------
+  __cs_new_thread_id=&__cs_local_main_t2 (0000010000000000000000000000000000000000000000000000000000000000)
+
+State 95 file examples/_cs_lazy_unsafe.c line 506 function main_thread thread 0
+----------------------------------------------------
+  __cs_attr=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 96 file examples/_cs_lazy_unsafe.c line 506 function main_thread thread 0
+----------------------------------------------------
+  __cs_func=thread2_0 (0000100000000000000000000000000000000000000000000000000000000000)
+
+State 97 file examples/_cs_lazy_unsafe.c line 506 function main_thread thread 0
+----------------------------------------------------
+  __cs_arg=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 98 file examples/_cs_lazy_unsafe.c line 506 function main_thread thread 0
+----------------------------------------------------
+  __cs_threadID=2 (00000000000000000000000000000010)
+
+State 100 file examples/_cs_lazy_unsafe.c line 137 function pthread_create_2 thread 0
+----------------------------------------------------
+  __cs_local_main_t2=2 (00000000000000000000000000000010)
+
+State 101 file examples/_cs_lazy_unsafe.c line 139 function pthread_create_2 thread 0
+----------------------------------------------------
+  __cs_active_thread[2]=1 (1)
+
+State 102 file examples/_cs_lazy_unsafe.c line 141 function pthread_create_2 thread 0
+----------------------------------------------------
+  __cs_threadargs[2]=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 105 file examples/_cs_lazy_unsafe.c line 143 function pthread_create_2 thread 0
+----------------------------------------------------
+  __cs_message="thread spawned" (0000011100000000000000000000000000000000000000000000000000000000)
+
+State 112 file examples/_cs_lazy_unsafe.c line 510 function main_thread thread 0
+----------------------------------------------------
+  __cs_new_thread_id=&__cs_local_main_t3 (0000010100000000000000000000000000000000000000000000000000000000)
+
+State 113 file examples/_cs_lazy_unsafe.c line 510 function main_thread thread 0
+----------------------------------------------------
+  __cs_attr=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 114 file examples/_cs_lazy_unsafe.c line 510 function main_thread thread 0
+----------------------------------------------------
+  __cs_func=thread3_0 (0000100100000000000000000000000000000000000000000000000000000000)
+
+State 115 file examples/_cs_lazy_unsafe.c line 510 function main_thread thread 0
+----------------------------------------------------
+  __cs_arg=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 116 file examples/_cs_lazy_unsafe.c line 510 function main_thread thread 0
+----------------------------------------------------
+  __cs_threadID=3 (00000000000000000000000000000011)
+
+State 118 file examples/_cs_lazy_unsafe.c line 137 function pthread_create_2 thread 0
+----------------------------------------------------
+  __cs_local_main_t3=3 (00000000000000000000000000000011)
+
+State 119 file examples/_cs_lazy_unsafe.c line 139 function pthread_create_2 thread 0
+----------------------------------------------------
+  __cs_active_thread[3]=1 (1)
+
+State 120 file examples/_cs_lazy_unsafe.c line 141 function pthread_create_2 thread 0
+----------------------------------------------------
+  __cs_threadargs[3]=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 123 file examples/_cs_lazy_unsafe.c line 143 function pthread_create_2 thread 0
+----------------------------------------------------
+  __cs_message="thread spawned" (0000011100000000000000000000000000000000000000000000000000000000)
+
+State 132 file examples/_cs_lazy_unsafe.c line 536 function main_thread thread 0
+----------------------------------------------------
+  __cs_value_ptr=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 137 file examples/_cs_lazy_unsafe.c line 559 function main thread 0
+----------------------------------------------------
+  __cs_pc[0]=3 (011)
+
+State 138 file examples/_cs_lazy_unsafe.c line 563 function main thread 0
+----------------------------------------------------
+  __cs_tmp_t1_r0=3 (11)
+
+State 140 file examples/_cs_lazy_unsafe.c line 568 function main thread 0
+----------------------------------------------------
+  __cs_thread_index=1 (001)
+
+State 141 file examples/_cs_lazy_unsafe.c line 570 function main thread 0
+----------------------------------------------------
+  __cs_pc_cs[1]=3 (011)
+
+State 145 file examples/_cs_lazy_unsafe.c line 574 function main thread 0
+----------------------------------------------------
+  __cs_param_thread1_arg=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 149 file examples/_cs_lazy_unsafe.c line 389 function thread1_0 thread 0
+----------------------------------------------------
+  __cs_mutex_to_lock=&m (0000001000000000000000000000000000000000000000000000000000000000)
+
+State 151 file examples/_cs_lazy_unsafe.c line 205 function pthread_mutex_lock thread 0
+----------------------------------------------------
+  m=2 (00000000000000000000000000000010)
+
+State 154 file examples/_cs_lazy_unsafe.c line 207 function pthread_mutex_lock thread 0
+----------------------------------------------------
+  __cs_message="lock acquired" (0000101000000000000000000000000000000000000000000000000000000000)
+
+State 159 file examples/_cs_lazy_unsafe.c line 393 function thread1_0 thread 0
+----------------------------------------------------
+  data=1 (00000000000000000000000000000001)
+
+State 163 file examples/_cs_lazy_unsafe.c line 397 function thread1_0 thread 0
+----------------------------------------------------
+  __cs_mutex_to_unlock=&m (0000001000000000000000000000000000000000000000000000000000000000)
+
+State 165 file examples/_cs_lazy_unsafe.c line 218 function pthread_mutex_unlock thread 0
+----------------------------------------------------
+  m=-1 (11111111111111111111111111111111)
+
+State 168 file examples/_cs_lazy_unsafe.c line 220 function pthread_mutex_unlock thread 0
+----------------------------------------------------
+  __cs_message="lock released" (0000101100000000000000000000000000000000000000000000000000000000)
+
+State 175 file examples/_cs_lazy_unsafe.c line 408 function thread1_0 thread 0
+----------------------------------------------------
+  __cs_value_ptr=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 180 file examples/_cs_lazy_unsafe.c line 576 function main thread 0
+----------------------------------------------------
+  __cs_pc[1]=3 (011)
+
+State 181 file examples/_cs_lazy_unsafe.c line 582 function main thread 0
+----------------------------------------------------
+  __cs_tmp_t2_r0=3 (11)
+
+State 183 file examples/_cs_lazy_unsafe.c line 587 function main thread 0
+----------------------------------------------------
+  __cs_thread_index=2 (010)
+
+State 184 file examples/_cs_lazy_unsafe.c line 589 function main thread 0
+----------------------------------------------------
+  __cs_pc_cs[2]=3 (011)
+
+State 188 file examples/_cs_lazy_unsafe.c line 593 function main thread 0
+----------------------------------------------------
+  __cs_param_thread2_arg=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 192 file examples/_cs_lazy_unsafe.c line 418 function thread2_0 thread 0
+----------------------------------------------------
+  __cs_mutex_to_lock=&m (0000001000000000000000000000000000000000000000000000000000000000)
+
+State 194 file examples/_cs_lazy_unsafe.c line 205 function pthread_mutex_lock thread 0
+----------------------------------------------------
+  m=3 (00000000000000000000000000000011)
+
+State 197 file examples/_cs_lazy_unsafe.c line 207 function pthread_mutex_lock thread 0
+----------------------------------------------------
+  __cs_message="lock acquired" (0000101000000000000000000000000000000000000000000000000000000000)
+
+State 202 file examples/_cs_lazy_unsafe.c line 422 function thread2_0 thread 0
+----------------------------------------------------
+  data=3 (00000000000000000000000000000011)
+
+State 206 file examples/_cs_lazy_unsafe.c line 426 function thread2_0 thread 0
+----------------------------------------------------
+  __cs_mutex_to_unlock=&m (0000001000000000000000000000000000000000000000000000000000000000)
+
+State 208 file examples/_cs_lazy_unsafe.c line 218 function pthread_mutex_unlock thread 0
+----------------------------------------------------
+  m=-1 (11111111111111111111111111111111)
+
+State 211 file examples/_cs_lazy_unsafe.c line 220 function pthread_mutex_unlock thread 0
+----------------------------------------------------
+  __cs_message="lock released" (0000101100000000000000000000000000000000000000000000000000000000)
+
+State 218 file examples/_cs_lazy_unsafe.c line 437 function thread2_0 thread 0
+----------------------------------------------------
+  __cs_value_ptr=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 223 file examples/_cs_lazy_unsafe.c line 595 function main thread 0
+----------------------------------------------------
+  __cs_pc[2]=3 (011)
+
+State 224 file examples/_cs_lazy_unsafe.c line 601 function main thread 0
+----------------------------------------------------
+  __cs_tmp_t3_r0=2 (10)
+
+State 226 file examples/_cs_lazy_unsafe.c line 606 function main thread 0
+----------------------------------------------------
+  __cs_thread_index=3 (011)
+
+State 227 file examples/_cs_lazy_unsafe.c line 608 function main thread 0
+----------------------------------------------------
+  __cs_pc_cs[3]=2 (010)
+
+State 231 file examples/_cs_lazy_unsafe.c line 612 function main thread 0
+----------------------------------------------------
+  __cs_param_thread3_arg=NULL (0000000000000000000000000000000000000000000000000000000000000000)
+
+State 235 file examples/_cs_lazy_unsafe.c line 447 function thread3_0 thread 0
+----------------------------------------------------
+  __cs_mutex_to_lock=&m (0000001000000000000000000000000000000000000000000000000000000000)
+
+State 237 file examples/_cs_lazy_unsafe.c line 205 function pthread_mutex_lock thread 0
+----------------------------------------------------
+  m=4 (00000000000000000000000000000100)
+
+State 240 file examples/_cs_lazy_unsafe.c line 207 function pthread_mutex_lock thread 0
+----------------------------------------------------
+  __cs_message="lock acquired" (0000101000000000000000000000000000000000000000000000000000000000)
+
+State 245 file examples/_cs_lazy_unsafe.c line 453 function thread3_0 thread 0
+----------------------------------------------------
+  __cs_local_thread3___cs_tmp_if_cond_0=TRUE (00000001)
+
+Violated property:
+  file examples/_cs_lazy_unsafe.c line 459 function thread3_0
+  assertion
+  FALSE
+
+VERIFICATION FAILED

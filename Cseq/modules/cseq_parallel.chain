@@ -1,0 +1,42 @@
+## NIChecker with CSeq parallel
+## ppopp 2020 title:Inverso parallel and distributed bounded model checking of multi-threaded programs
+
+## Program simplification
+workarounds
+functiontracker
+preinstrumenter
+spinlock
+
+## Loop and control-flow transformation
+preinliner
+inliner
+slice
+switchtransformer
+dowhileconverter
+LoopAbstraction
+conditionextractor
+
+## Program flattening
+#constants
+varnames
+#preinliner
+#inliner
+unroller
+selfop
+constants
+
+## Sequentialization
+duplicator
+condwaitconverter
+insertLabel
+lazyseq
+
+## Instrumentation
+instrumenter
+
+## Analysis
+replacegoto
+mapper_parallel
+feeder_parallel
+cex
+#end

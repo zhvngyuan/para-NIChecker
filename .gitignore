@@ -1,0 +1,24 @@
+# Python
+*.pyc
+*.pyo
+__pycache__/
+
+# IDE
+.idea/
+.vscode/
+
+# Cseq build logs / reports / temp data
+Cseq/bin/logs/
+Cseq/bin/reports/
+Cseq/log/
+Cseq/output/
+Cseq/mytest/
+Cseq/modules/data/
+bin/logs/
+bin/reports/
+
+# OS
+.DS_Store
+
+# Archives
+*.tar
