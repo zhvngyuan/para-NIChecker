@@ -2,9 +2,30 @@
 
 **Parallel Atomicity-Violation Checker for Nested-Interrupt Embedded C Programs**
 
-para-NIChecker is a parallelized model checker that detects **atomicity violations** on **interrupt-driven / nested-interrupt (ISR) embedded C programs**. It extends NIChecker by parallelizing verification through function partitioning, tile-based scheduling, schedule-space reduction (SSR), tile filtering, and multi-core instance generation/verification backed by CBMC.
+para-NIChecker is a parallelized model checker that detects **atomicity violations** on **interrupt-driven / nested-interrupt (ISR) embedded C programs**. It extends NIChecker by parallelizing verification through function partitioning, tile-based scheduling, schedule sequence reduction (SSR), tile filtering, and multi-core instance generation/verification backed by CBMC.
 
-> **Note on this repository:** this is a source-only snapshot. The benchmark programs, experiment logs and result data under `parallelExp/` are **not** included here. Example paths below (e.g. `parallelExp/...`) refer to the internal experiment environment — substitute your own program and `mode.txt` when you run the tool.
+## Associated paper
+
+This repository contains the source code for para-NIChecker, the tool
+described in the following paper:
+
+**Parallel Atomicity Violation Detection in Interrupt-Driven Programs**  
+Accepted for publication in *Journal of Systems and Software*.
+
+- **Early pre-review preprint:** [Zenodo](https://doi.org/10.5281/zenodo.25142616)
+
+**Version note:** The linked preprint is an early version prepared before
+submission to JSS. The accepted manuscript incorporates peer-review
+revisions and additional experiments that are not included in this preprint.
+
+## Repository scope
+
+This repository provides a source-only snapshot of para-NIChecker.
+It does not include the benchmark programs, experiment logs, or result
+data used in the paper.
+
+Accordingly, this repository alone is not a complete replication package
+for the experimental evaluation reported in the paper.
 
 ## Problem it solves
 
@@ -46,7 +67,6 @@ Given a bounded program (loop unwind `u`, context bound `k`), para-NIChecker:
 ### Requirements
 
 - Python 2.7 (`nichecker.py`)
-- Python 3 (analysis / table-generation scripts under `parallelExp/`)
 - [CBMC](https://github.com/diffblue/cbmc) on `PATH` (default backend)
 - Java (SSR pre-processing step)
 
@@ -56,11 +76,16 @@ From the repository root:
 
 ```bash
 python2 nichecker.py \
-  --input parallelExp/TestRealPro/Testrealpro_para_NIChecker/Module1/main.c \
+  --input /path/to/your/program/main.c \
   --unwind 2 --LA --SVP --funcPartition -E parallel -p1 -l 50 -A \
   --contexts 3 --subScheduler --SSR --tileFilter --tileFilterMode=afs \
   --Slice --cores 16
 ```
+
+Replace `/path/to/your/program/main.c` with the path to your input
+program, and place the corresponding `mode.txt` in the same directory.
+The input program must follow the interrupt-modeling conventions
+supported by the tool.
 
 `mode.txt` must sit next to `main.c` and declare one `(variable, pattern)` task per line. Results are written to the program directory (`output.log`), ending with a wall-clock line:
 
@@ -87,4 +112,10 @@ python2 nichecker.py \
 
 ## License
 
-The `Cseq/` subdirectory carries its own license files (CSeq Program Analysis Framework; see `Cseq/LICENSE`, `Cseq/LICENSE-CBMC`, `Cseq/LICENSE-pycparser`, `Cseq/LICENSE-pycparserext`). The rest of the repository does not currently declare a root-level license; add a `LICENSE` file at the repo root if you intend to distribute it.
+Third-party components retain their respective licenses. See the
+license files and notices included with those components, including
+those under `Cseq/`.
+
+No repository-wide license is currently specified for the remaining
+code. Please contact the maintainers for clarification regarding
+permissions not covered by the applicable third-party licenses.
