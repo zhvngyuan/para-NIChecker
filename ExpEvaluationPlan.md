@@ -2,7 +2,7 @@
 
 > **Data availability:** the benchmark programs and experiment logs referenced below live under `parallelExp/` in the internal experiment repository and are **not** included in this public snapshot. This document records the setup and result statistics for reference.
 
-This document evaluates the experimental setup and how results are counted, based on the experiments that have **actually been executed** in this repository. The earlier five-question plan drafted for reviewer comments (detection capability, end-to-end efficiency, standard multi-core scalability, net optimization benefit, and tile/workload sensitivity as separate questions) was not executed with that numbering, so the structure below does not follow it.
+This document evaluates the experimental setup and how results are counted, based on the experiments that have **actually been executed** in this repository.
 
 The actual experiments answer four questions:
 
@@ -76,7 +76,7 @@ In `TEST_DIRS` order:
 
 RQ4 reuses this table, with only Module2's tile changed to 10. See Section 6.
 
-In the executed commands, NIChecker is run with `--PPR` (corresponding to `useLR` in `nichecker.py`), while para-NIChecker is not. The paper text says PPR is off on both sides. When reproducing, keep the scripts as they are, but this script/paper discrepancy must be stated separately.
+In the executed commands, NIChecker is run with `--PPR` (corresponding to `useLR` in `nichecker.py`), while para-NIChecker is not. The paper text says PPR is off on both sides, so the scripts and the paper differ on this point. When reproducing, keep the scripts as they are.
 
 ---
 
