@@ -2,7 +2,7 @@
 
 > **Data availability:** the benchmark programs and experiment logs referenced below live under `parallelExp/` in the internal experiment repository and are **not** included in this public snapshot. This document records the setup and result statistics for reference.
 
-This document evaluates the experimental setup and how results are counted, based on the experiments that have **actually been executed** in this repository. Reproduction commands follow `ExpSetup.md`. The earlier five-question plan drafted for reviewer comments (detection capability, end-to-end efficiency, standard multi-core scalability, net optimization benefit, and tile/workload sensitivity as separate questions) was not executed with that numbering, so the structure below does not follow it.
+This document evaluates the experimental setup and how results are counted, based on the experiments that have **actually been executed** in this repository. The earlier five-question plan drafted for reviewer comments (detection capability, end-to-end efficiency, standard multi-core scalability, net optimization benefit, and tile/workload sensitivity as separate questions) was not executed with that numbering, so the structure below does not follow it.
 
 The actual experiments answer four questions:
 
@@ -13,7 +13,7 @@ The actual experiments answer four questions:
 | RQ3 | Do SSR and the tile filter reduce the number of instances and lower end-to-end time? | the same 20 sliced programs as RQ1 | paper Table 8 |
 | RQ4 | When the target variable and pattern are not known in advance, what is the detection and time on statically enumerated candidates? | the same 20 programs, with automatically generated `mode.txt` | `parallelExp/testRealScenario/unknown_target_table*.tex` |
 
-Differences between the paper convention and the scripts for RQ1–RQ3 are described in `ExpSetup.md`. RQ4 follows the `CmdArgs` header in each `output.log` under `parallelExp/testRealScenario/whole/`; the two launch scripts and this batch of logs are not fully consistent, and the differences are described in Section 6.
+Differences between the paper convention and the scripts for RQ1–RQ3 are noted in the corresponding sections below. RQ4 follows the `CmdArgs` header in each `output.log` under `parallelExp/testRealScenario/whole/`; the two launch scripts and this batch of logs are not fully consistent, and the differences are described in Section 6.
 
 ---
 

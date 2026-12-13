@@ -84,7 +84,7 @@ python2 nichecker.py \
 
 ## Experiments reproduced in this repo
 
-The repository reproduces four research questions from the associated paper (full reproduction steps are in `ExpSetup.md`):
+The repository reproduces four research questions from the associated paper (setup details and result statistics are recorded in `ExpEvaluationPlan.md`):
 
 | RQ | Question | Programs | Paper output |
 |---|---|---|---|
@@ -102,7 +102,7 @@ conda activate py27                    # nichecker.py needs Python 2.7
 python3 parallelExp/Tworealpro/CoreEvaluation/answer_RQ2.py   # RQ2 -> Table 6/7, Figure 8
 ```
 
-See `ExpSetup.md` for the complete reproduction order, parameter files (`u_c_l_sameTile.txt` vs `u_r.txt`), and the reference environment (Ubuntu 20.04, 16 cores, 128 GB RAM used in the paper).
+See `ExpEvaluationPlan.md` for the setup record, parameter files (`u_c_l_sameTile.txt` vs `u_r.txt`), and the reference environment (Ubuntu 20.04, 16 cores, 128 GB RAM used in the paper).
 
 ## Citation / related work
 
