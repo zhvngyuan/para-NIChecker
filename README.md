@@ -76,33 +76,8 @@ python2 nichecker.py \
 | `dataType.py` | Data types (ISR priority info) |
 | `verismart.py` | VeriSmart swarm-verification framework |
 | `Cseq/` | C-to-sequence translator framework (translator, scheduler, CBMC backend) |
-| `parallelExp/TestRealPro/Testrealpro_para_NIChecker/` | RQ1/RQ3 sliced real-world benchmarks (20 programs, seeded `mode.txt`) |
-| `parallelExp/TestRealPro/Testrealpro_NIChecker/` | NIChecker counterpart of the same 20 programs |
-| `parallelExp/Tworealpro/CoreEvaluation/` | RQ2 stress + core-scaling experiments (module1/module2) |
-| `parallelExp/testRealScenario/` | RQ4 unknown-target (static candidate) experiments |
-| `runExpScripts/` | Top-level one-click experiment shells (`run_repeated_tables.sh`, etc.) |
 
-## Experiments reproduced in this repo
 
-The repository reproduces four research questions from the associated paper (setup details and result statistics are recorded in `ExpEvaluationPlan.md`):
-
-| RQ | Question | Programs | Paper output |
-|---|---|---|---|
-| RQ1 | Detection capability & end-to-end efficiency vs NIChecker (same bounds) | 20 programs, 42 seeded violations | Table 4 / Table 5 |
-| RQ2 | No-slice stress test, core scaling, parallel instance generation | module1, module2 | Table 6 / Table 7 / Figure 8 |
-| RQ3 | SSR & tile-filter ablation | 20 programs | Table 8 |
-| RQ4 | Unknown-target (statically enumerated candidates) check | 20 programs, 265 tasks | `unknown_target_table.tex` |
-
-## Running the paper experiments
-
-```bash
-conda activate py27                    # nichecker.py needs Python 2.7
-./runExpScripts/run_repeated_tables.sh                    # RQ1 -> Table 4 / Table 5
-./runExpScripts/run_repeated_ablation_tables.sh           # RQ3 -> Table 8
-python3 parallelExp/Tworealpro/CoreEvaluation/answer_RQ2.py   # RQ2 -> Table 6/7, Figure 8
-```
-
-See `ExpEvaluationPlan.md` for the setup record, parameter files (`u_c_l_sameTile.txt` vs `u_r.txt`), and the reference environment (Ubuntu 20.04, 16 cores, 128 GB RAM used in the paper).
 
 ## Citation / related work
 
